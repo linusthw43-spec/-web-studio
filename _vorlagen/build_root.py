@@ -42,9 +42,7 @@ page = f'''<!DOCTYPE html>
 <meta name="description" content="Portfolio: schnelle, moderne Websites für Gastronomie, Friseure, Handwerk und Vereine in Freiburg und Umgebung.">
 <meta name="theme-color" content="#0f0f10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d4ff4f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%230f0f10' font-family='Arial' font-weight='bold'%3Ew%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="./assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -74,10 +72,11 @@ page = f'''<!DOCTYPE html>
 
 <section id="kontakt" class="contact"><div class="wrap reveal">
   <h2>Lust auf eine neue Website?</h2>
-  <p>[Platzhalter: Telefonnummer / E-Mail für Anfragen]</p>
+  <!-- Platzhalter ersetzen: [TELEFON] wie man sie liest (z. B. 0761 123456), [TELEFON-LINK] ohne Leerzeichen mit +49 und ohne 0 (z. B. +49761123456), [E-MAIL] zweimal. -->
+  <p class="contact-lines"><a href="tel:[TELEFON-LINK]">[TELEFON]</a><a href="mailto:[E-MAIL]">[E-MAIL]</a></p>
 </div></section>
 </main>
-<footer class="foot"><div class="wrap"><span>© <span class="js-year">2026</span> web-studio</span><span>Impressum &amp; Datenschutz: [Platzhalter]</span></div></footer>
+<footer class="foot"><div class="wrap"><span>© <span class="js-year">2026</span> web-studio · Freiburg</span><span class="foot-links"><a href="./impressum.html">Impressum</a><a href="./datenschutz.html">Datenschutz</a></span></div></footer>
 <script src="./script.js" defer></script>
 </body>
 </html>
