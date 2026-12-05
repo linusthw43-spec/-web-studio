@@ -1,4 +1,6 @@
 /* Gasthaus Goldener Anker · Variante B */
+@font-face{font-family:'Archivo Black';font-style:normal;font-weight:400;font-display:swap;src:url('./fonts/archivo-black-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url('./fonts/archivo-latin-wght-normal.woff2') format('woff2')}
 :root{--font-display:'Archivo Black', 'Archivo', system-ui, sans-serif;--font-body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-case:uppercase;--bg:#fbf6ea;--ink:#1b1b1b;--soft:#f1e6cc;--line:#1b1b1b;--accent:#c8102e;--on-accent:#ffffff;--accent-2:#f4c430;--radius:16px}
 /* ==========================================================
    Layout B · "Bold" – kräftige Farben, große Typo, Bento-Raster

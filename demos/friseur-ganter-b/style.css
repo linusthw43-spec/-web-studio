@@ -1,4 +1,6 @@
 /* Friseur Ganter · Variante B */
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:200 900;font-display:swap;src:url('./fonts/unbounded-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url('./fonts/space-grotesk-latin-wght-normal.woff2') format('woff2')}
 :root{--font-display:'Unbounded', system-ui, sans-serif;--font-body:'Space Grotesk', system-ui, sans-serif;--display-weight:800;--display-case:none;--bg:#f4f1ec;--ink:#141414;--soft:#e7e1d7;--line:#141414;--accent:#c4622d;--on-accent:#ffffff;--accent-2:#f1c96b;--radius:18px}
 /* ==========================================================
    Layout B · "Bold" – kräftige Farben, große Typo, Bento-Raster

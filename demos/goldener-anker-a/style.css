@@ -1,4 +1,6 @@
 /* Gasthaus Goldener Anker · Variante A */
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;src:url('./fonts/playfair-display-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:200 900;font-display:swap;src:url('./fonts/source-sans-3-latin-wght-normal.woff2') format('woff2')}
 :root{--font-display:'Playfair Display', Georgia, serif;--font-body:'Source Sans 3', system-ui, sans-serif;--display-weight:700;--bg:#fbf8f1;--ink:#16261f;--muted:#5f6b63;--soft:#eef0e6;--line:#dcdfd0;--accent:#b8892b;--on-accent:#16261f;--accent-light:#f0d58f;--radius:14px}
 /* ==========================================================
    Layout A · "Editorial" – ruhig, hochwertig, viel Weißraum
