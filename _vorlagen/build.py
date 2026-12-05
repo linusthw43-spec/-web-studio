@@ -7,6 +7,32 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import BUSINESSES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+FONT_SRC = os.path.join(HERE, "fonts")
+# Lokal gehostete Schriften (Fontsource, SIL Open Font License) – keine Verbindung zu Google Fonts
+FONTS = {
+  "Fraunces": ("fraunces-latin-wght-normal.woff2", "100 900"),
+  "Inter": ("inter-latin-wght-normal.woff2", "100 900"),
+  "Bricolage Grotesque": ("bricolage-grotesque-latin-wght-normal.woff2", "200 800"),
+  "DM Sans": ("dm-sans-latin-wght-normal.woff2", "100 1000"),
+  "Cormorant Garamond": ("cormorant-garamond-latin-wght-normal.woff2", "300 700"),
+  "Manrope": ("manrope-latin-wght-normal.woff2", "200 800"),
+  "Unbounded": ("unbounded-latin-wght-normal.woff2", "200 900"),
+  "Space Grotesk": ("space-grotesk-latin-wght-normal.woff2", "300 700"),
+  "Playfair Display": ("playfair-display-latin-wght-normal.woff2", "400 900"),
+  "Source Sans 3": ("source-sans-3-latin-wght-normal.woff2", "200 900"),
+  "Archivo Black": ("archivo-black-latin-400-normal.woff2", "400"),
+  "Archivo": ("archivo-latin-wght-normal.woff2", "100 900"),
+}
+def families(t):
+    out = []
+    for stack in (t["display"], t["body"]):
+        for part in stack.split(","):
+            n = part.strip().strip("'\"")
+            if n in FONTS and n not in out:
+                out.append(n)
+    return out
+def fontface_css(t):
+    return "".join(f"@font-face{{font-family:'{n}';font-style:normal;font-weight:{FONTS[n][1]};font-display:swap;src:url('./fonts/{FONTS[n][0]}') format('woff2')}}\n" for n in families(t))
 REPO = sys.argv[1] if len(sys.argv) > 1 else "."
 E = html.escape
 
@@ -55,6 +81,7 @@ def theme_css(t, variant):
 # ---------------------------------------------------------------- Bausteine
 def head(b, v, title, desc):
     t = b["theme_a"] if v == "a" else b["theme_b"]
+    preloads = "".join(f'<link rel="preload" href="./fonts/{FONTS[n][0]}" as="font" type="font/woff2" crossorigin>\n' for n in families(t))
     return f"""<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -68,10 +95,7 @@ def head(b, v, title, desc):
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:image" content="{b['img_hero']}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='{urllib.parse.quote(t['accent'])}'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Georgia'%3E{E(b['name'][0])}%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?{t['fonts']}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css">
+{preloads}<link rel="stylesheet" href="./style.css">
 </head>
 """
 
@@ -261,7 +285,7 @@ def datenschutz_body(b):
 <h2>5. Google Maps</h2>
 <p>Die Karte wird erst geladen, wenn Sie aktiv auf „Karte laden“ klicken (Einwilligung, Art. 6 Abs. 1 lit. a DSGVO). Dann werden Daten wie Ihre IP-Adresse an Google Ireland Limited übertragen.</p>
 <h2>6. Schriftarten</h2>
-<p>{P('Vor Livegang: Schriften lokal einbinden, damit keine Verbindung zu Google Fonts aufgebaut wird.')}</p>
+<p>Diese Website verwendet Schriftarten, die lokal auf unserem Server gespeichert sind. Beim Aufruf wird keine Verbindung zu Servern von Google oder anderen Schrift-Anbietern aufgebaut.</p>
 <h2>7. Ihre Rechte</h2>
 <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, eine erteilte Einwilligung zu widerrufen. Zudem können Sie sich bei einer Aufsichtsbehörde beschweren, z. B. beim Landesbeauftragten für den Datenschutz Baden-Württemberg.</p>
 <h2>8. Stand</h2>
@@ -585,7 +609,11 @@ def main():
         for v in "ab":
             d = os.path.join(REPO, "demos", f"{b['slug']}-{v}")
             t = b["theme_a"] if v == "a" else b["theme_b"]
-            write(os.path.join(d, "style.css"), f"/* {b['legal_name']} · Variante {v.upper()} */\n" + theme_css(t, v) + css[v])
+            write(os.path.join(d, "style.css"), f"/* {b['legal_name']} · Variante {v.upper()} */\n" + fontface_css(t) + theme_css(t, v) + css[v])
+            os.makedirs(os.path.join(d, "fonts"), exist_ok=True)
+            for n in families(t):
+                shutil.copy(os.path.join(FONT_SRC, FONTS[n][0]), os.path.join(d, "fonts", FONTS[n][0]))
+            shutil.copy(os.path.join(FONT_SRC, "OFL-LIZENZ.txt"), os.path.join(d, "fonts", "OFL-LIZENZ.txt"))
             write(os.path.join(d, "script.js"), js)
             if v == "a":
                 pages = {"index.html": home_a(b), b["karte_file"]: karte_a(b), "ueber-uns.html": about_a(b),

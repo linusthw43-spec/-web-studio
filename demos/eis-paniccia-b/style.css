@@ -1,4 +1,6 @@
 /* Eisdiele Mariotti bei Paniccia · Variante B */
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url('./fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url('./fonts/dm-sans-latin-wght-normal.woff2') format('woff2')}
 :root{--font-display:'Bricolage Grotesque', system-ui, sans-serif;--font-body:'DM Sans', system-ui, sans-serif;--display-weight:800;--display-case:none;--bg:#fff6f1;--ink:#2a1320;--soft:#ffe3d8;--line:#2a1320;--accent:#e8457a;--on-accent:#ffffff;--accent-2:#b9e07a;--radius:26px}
 /* ==========================================================
    Layout B · "Bold" – kräftige Farben, große Typo, Bento-Raster

@@ -1,4 +1,6 @@
 /* Friseur Ganter · Variante A */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url('./fonts/cormorant-garamond-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url('./fonts/manrope-latin-wght-normal.woff2') format('woff2')}
 :root{--font-display:'Cormorant Garamond', Georgia, serif;--font-body:'Manrope', system-ui, sans-serif;--display-weight:600;--bg:#faf7f2;--ink:#1d1a17;--muted:#6b645c;--soft:#f0e9df;--line:#e2d8ca;--accent:#a8743f;--on-accent:#ffffff;--accent-light:#e8c9a3;--radius:6px}
 /* ==========================================================
    Layout A · "Editorial" – ruhig, hochwertig, viel Weißraum

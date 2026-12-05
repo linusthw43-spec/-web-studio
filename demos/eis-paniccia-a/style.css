@@ -1,4 +1,6 @@
 /* Eisdiele Mariotti bei Paniccia · Variante A */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url('./fonts/fraunces-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('./fonts/inter-latin-wght-normal.woff2') format('woff2')}
 :root{--font-display:'Fraunces', Georgia, serif;--font-body:'Inter', system-ui, sans-serif;--display-weight:600;--bg:#fffaf3;--ink:#2b1d16;--muted:#6f625a;--soft:#f6ecdf;--line:#eadccb;--accent:#5f8f3f;--on-accent:#ffffff;--accent-light:#cde4b3;--radius:22px}
 /* ==========================================================
    Layout A · "Editorial" – ruhig, hochwertig, viel Weißraum
