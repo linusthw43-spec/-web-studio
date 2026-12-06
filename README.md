@@ -10,7 +10,7 @@ Alle Pfade sind relativ, damit die Seiten in Unterordnern funktionieren. Die Dem
 
 ## Impressum, Datenschutz & Kontakt ausfüllen
 
-Die Seiten `impressum.html`, `datenschutz.html` und der Kontaktbereich in `index.html` enthalten Platzhalter in eckigen Klammern (z. B. `[VORNAME NACHNAME]`, `[STRASSE HAUSNUMMER]`, `[PLZ ORT]`, `[TELEFON]`, `[TELEFON-LINK]`, `[E-MAIL]`).
+Die Seiten `impressum.html`, `datenschutz.html` sowie der Kontaktbereich und die Sektion „Über mich“ in `index.html` (`[NAME]`, `[N]` als Initiale) enthalten Platzhalter in eckigen Klammern (z. B. `[VORNAME NACHNAME]`, `[STRASSE HAUSNUMMER]`, `[PLZ ORT]`, `[TELEFON]`, `[TELEFON-LINK]`, `[E-MAIL]`).
 
 1. Datei auf github.com öffnen und oben rechts auf das Stift-Symbol klicken.
 2. Mit Strg+F (Mac: Cmd+F) nach `[` suchen und jeden Platzhalter samt Klammern ersetzen.
@@ -18,3 +18,8 @@ Die Seiten `impressum.html`, `datenschutz.html` und der Kontaktbereich in `index
 4. „Commit changes…“ klicken. Nach etwa einer Minute ist die Änderung live.
 
 Die Schriften der Übersichtsseite liegen lokal unter `assets/fonts/` (keine Verbindung zu Google Fonts).
+
+## Über mich & Vorher-Nachher
+
+- **Foto in „Über mich“:** Bild als `assets/ich.jpg` hochladen und in `index.html` die Zeile mit `about-initial` durch `<img src="./assets/ich.jpg" alt="Portrait">` ersetzen (Anleitung steht auch als Kommentar im HTML).
+- **Vorher-Nachher:** Texte und Mockups stehen in `_vorlagen/build_root.py` (Liste `COMPARE`). „Heute“ ist bewusst ein neutrales, schematisches Mockup und kein Screenshot der echten Seite (Urheberrecht).
